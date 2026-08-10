@@ -1,10 +1,16 @@
-import axios from "axios";
+const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
 
-const API_KEY = "5c3d975b6855a25eec2757d1329319f0";
+export const fetchWeather = async (city) => {
+  try {
+    const response = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+    );
 
-export const getWeather = async (city) => {
-  const res = await axios.get(
-    `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`
-  );
-  return res.data;
+    const data = await response.json();
+    console.log("API DATA:", data); // 🔥 important for debugging
+
+    return data;
+  } catch (error) {
+    console.error("Error fetching weather:", error);
+  }
 };
